@@ -14,7 +14,6 @@ export default [
   },
   {
     files: ["**/*.vue"],
-
     languageOptions: {
       parserOptions: {
         parser: tsParser,
@@ -43,6 +42,13 @@ export default [
     files: ["**/*.vue"],
     rules: {
       "vue/multi-word-component-names": "off",
+      "vue/singleline-html-element-content-newline": "off",
+      "vue/max-attributes-per-line": [
+        "error",
+        {
+          singleline: 1,
+        },
+      ],
     },
   },
 ];

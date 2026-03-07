@@ -1,13 +1,13 @@
 <template>
-  <div class="">
+  <div>
     home page
-    <button @click="userStore.increment">
-      +
-    </button>
+    <button @click="userStore.increment">+</button>
     <span>{{ userStoreValue }}</span>
-    <button @click="userStore.decrement">
-      -
-    </button>
+    <button @click="userStore.decrement">-</button>
+    <AppIcon
+      icon="mdi:home"
+      class="text-red-500"
+    />
   </div>
 </template>
 

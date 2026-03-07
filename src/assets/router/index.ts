@@ -1,5 +1,5 @@
 import { createRouter, createWebHistory } from "vue-router";
-import DefaultLayout from "../../components/layouts/DefaultLayout.vue";
+import DefaultLayout from "../../components/layouts/default-layout.vue";
 
 export const APP_LAYOUT_COMPONENTS = {
   default: DefaultLayout,
