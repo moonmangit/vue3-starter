@@ -8,6 +8,11 @@ export default [
   ...vue.configs["flat/recommended"],
   {
     files: ["**/*.{js,ts,vue}"],
+    languageOptions: {
+      globals: {
+        console: "readonly",
+      },
+    },
     rules: {
       "no-multiple-empty-lines": ["error", { max: 1 }],
     },

@@ -22,6 +22,7 @@ import { useUserStore } from "../../stores/user";
 
 const userStore = useUserStore();
 const { value: userStoreValue } = storeToRefs(userStore);
+
 </script>
 
 <style></style>
