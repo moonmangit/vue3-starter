@@ -4,10 +4,15 @@
     <button @click="userStore.increment">+</button>
     <span>{{ userStoreValue }}</span>
     <button @click="userStore.decrement">-</button>
+    
     <AppIcon
       icon="mdi:home"
       class="text-red-500"
     />
+    <button @click.prevent="$i18n.locale = 'th'">TH</button>
+    <button @click.prevent="$i18n.locale = 'en'">EN</button>
+
+    {{ $t("welcome") }}
   </div>
 </template>
 
