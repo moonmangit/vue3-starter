@@ -7,6 +7,12 @@ export default [
   js.configs.recommended,
   ...vue.configs["flat/recommended"],
   {
+    files: ["**/*.{js,ts,vue}"],
+    rules: {
+      "no-multiple-empty-lines": ["error", { max: 1 }],
+    },
+  },
+  {
     files: ["**/*.vue"],
 
     languageOptions: {

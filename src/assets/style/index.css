@@ -1,5 +1,8 @@
 @import "tailwindcss";
+@import "./_font-face.css";
+
 
 :root {
     font-size: 16px;
+    font-family: 'Noto Sans Thai', sans-serif;
 }

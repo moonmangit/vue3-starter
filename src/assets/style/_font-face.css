@@ -1,0 +1,11 @@
+@font-face {
+    font-family: 'Noto Sans Thai';
+    src: url('./fonts/noto-sans-thai/NotoSansThai-VariableFont_wdth\,wght.ttf') format('truetype');
+    font-weight: 100 900;
+}
+
+@font-face {
+    font-family: 'Noto Serif Thai';
+    src: url('./fonts/noto-serif-thai/NotoSerifThai-VariableFont_wdth\,wght.ttf') format('truetype');
+    font-weight: 100 900;
+}
