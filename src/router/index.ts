@@ -1,5 +1,5 @@
 import onlyAuth from "./middleware/only-auth";
-import DefaultLayout from "../../components/layouts/default-layout.vue";
+import DefaultLayout from "../components/layouts/default-layout.vue";
 import { definePath } from "./helper";
 import { createRouter, createWebHistory, type NavigationGuard  } from "vue-router";
 
@@ -10,7 +10,7 @@ const router = createRouter({
     definePath(
       {
         path: "/",
-        component: () => import("../../components/views/home.vue"),
+        component: () => import("../components/views/home.vue"),
         meta: {
           middlewares: [onlyAuth]
         }
@@ -19,7 +19,7 @@ const router = createRouter({
     definePath(
       {
         path: "/about",
-        component: () => import("../../components/views/about.vue"),
+        component: () => import("../components/views/about.vue"),
       },
     ),
   ],

@@ -9,7 +9,7 @@
 <script lang="ts" setup>
 import { computed } from "vue";
 import { useRoute } from "vue-router";
-import { APP_LAYOUT_COMPONENTS } from "./assets/router";
+import { APP_LAYOUT_COMPONENTS } from "./router";
 
 const route = useRoute();
 
