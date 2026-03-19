@@ -1,5 +1,5 @@
-import onlyAuth from "./middleware/only-auth";
-import DefaultLayout from "../components/layouts/default-layout.vue";
+import onlyAuth from "./middleware/onlyAuth";
+import DefaultLayout from "../components/layouts/DefaultLayout.vue";
 import { definePath } from "./helper";
 import { createRouter, createWebHistory, type NavigationGuard  } from "vue-router";
 
@@ -10,7 +10,7 @@ const router = createRouter({
     definePath(
       {
         path: "/",
-        component: () => import("../components/views/home.vue"),
+        component: () => import("../components/views/Home.vue"),
         meta: {
           middlewares: [onlyAuth]
         }
@@ -19,21 +19,25 @@ const router = createRouter({
     definePath(
       {
         path: "/about",
-        component: () => import("../components/views/about.vue"),
+        component: () => import("../components/views/About.vue"),
       },
     ),
   ],
 });
 
 // Global beforeEach guard to execute middlewares
-router.beforeEach((...args) => {
-  const [to] = args;
-
-  const middlewares = to.matched.flatMap((record) => record.meta.middlewares || []) as NavigationGuard[]; 
-  for (const middleware of middlewares) {
-    middleware(...args);
-  } 
-})
+router.beforeEach(async (...args) => {
+  const middlewares = args[0].meta?.middlewares as
+    | NavigationGuard[]
+    | undefined;
+  if (middlewares) {
+    for (const middleware of middlewares) {
+      await middleware(...args);
+    }
+  } else {
+    args[2](); // If no middlewares, just call next()
+  }
+});
 
 export const APP_LAYOUT_COMPONENTS = {
   default: DefaultLayout,
