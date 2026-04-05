@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cat /c/Users/seaga/Desktop/Project/vue3-starter/.env*)",
+      "Bash(git add:*)",
+      "Bash(git commit -m ':*)",
+      "Bash(git -C /c/Users/seaga/Desktop/Project/vue3-starter config user.email \"seaga@local\")",
+      "Bash(git -C /c/Users/seaga/Desktop/Project/vue3-starter config user.name \"seaga\")",
+      "Bash(git -C /c/Users/seaga/Desktop/Project/vue3-starter rev-parse HEAD)",
+      "Bash(pnpm build:*)",
+      "Bash(git commit:*)",
+      "Bash(git -C /c/Users/seaga/Desktop/Project/vue3-starter show 739f9f7a3ec806ebed4585ca0ea1c8a4bb64f0af:src/services/index.ts)",
+      "Bash(git -C /c/Users/seaga/Desktop/Project/vue3-starter diff 250e69034b178c33c94a501b5d1d7918bbb33e13..739f9f7a3ec806ebed4585ca0ea1c8a4bb64f0af -- src/services/index.ts)",
+      "Bash(git -C /c/Users/seaga/Desktop/Project/vue3-starter show 739f9f7a3ec806ebed4585ca0ea1c8a4bb64f0af -- src/services/auth.ts)",
+      "Bash(git -C /c/Users/seaga/Desktop/Project/vue3-starter log --oneline 250e69034b178c33c94a501b5d1d7918bbb33e13..739f9f7a3ec806ebed4585ca0ea1c8a4bb64f0af)",
+      "Bash(git -C /c/Users/seaga/Desktop/Project/vue3-starter show 739f9f7a3ec806ebed4585ca0ea1c8a4bb64f0af --stat)",
+      "Bash(git -C /c/Users/seaga/Desktop/Project/vue3-starter show 250e69034b178c33c94a501b5d1d7918bbb33e13 --stat)",
+      "Bash(git -C /c/Users/seaga/Desktop/Project/vue3-starter show 250e69034b178c33c94a501b5d1d7918bbb33e13:src/services/index.ts)",
+      "Bash(git -C /c/Users/seaga/Desktop/Project/vue3-starter log --oneline -5)",
+      "Bash(git -C /c/Users/seaga/Desktop/Project/vue3-starter status)",
+      "Bash(git -C /c/Users/seaga/Desktop/Project/vue3-starter diff src/stores/user/index.ts)",
+      "Bash(git -C \"C:/Users/seaga/Desktop/Project/vue3-starter\" log --oneline 3046c05..HEAD)"
+    ]
+  }
+}

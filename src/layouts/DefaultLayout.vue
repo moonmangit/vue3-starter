@@ -3,20 +3,16 @@
     <header>default layout header</header>
     <ul>
       <li>
-        <RouterLink to="/">
-          Home
-        </RouterLink>
+        <RouterLink to="/">Home</RouterLink>
       </li>
       <li>
-        <RouterLink to="/about">
-          About
-        </RouterLink>
+        <RouterLink to="/about">About</RouterLink>
       </li>
     </ul>
     <main>
       <slot />
-      <footer>default layout footer</footer>
     </main>
+    <footer>default layout footer</footer>
   </div>
 </template>
 
