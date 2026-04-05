@@ -4,27 +4,38 @@
 
     <form @submit.prevent="handleSubmit">
       <div class="mb-4">
-        <label class="block text-sm mb-1">Email</label>
+        <label
+          for="login-email"
+          class="block text-sm mb-1"
+        >Email</label>
         <input
+          id="login-email"
           v-model="email"
           type="email"
           required
+          autocomplete="email"
           class="w-full border px-3 py-2 rounded text-sm"
         />
       </div>
 
       <div class="mb-6">
-        <label class="block text-sm mb-1">Password</label>
+        <label
+          for="login-password"
+          class="block text-sm mb-1"
+        >Password</label>
         <input
+          id="login-password"
           v-model="password"
           type="password"
           required
+          autocomplete="current-password"
           class="w-full border px-3 py-2 rounded text-sm"
         />
       </div>
 
       <p
         v-if="error"
+        role="alert"
         class="text-red-500 text-sm mb-4"
       >{{ error }}</p>
 
@@ -60,7 +71,7 @@ async function handleSubmit() {
   try {
     const { data } = await service.modules.auth.login(email.value, password.value);
     userStore.setToken(data.accessToken);
-    router.push("/");
+    await router.push("/");
   } catch {
     error.value = "Invalid email or password.";
   } finally {
