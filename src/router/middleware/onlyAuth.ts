@@ -1,9 +1,10 @@
 import type { NavigationGuard } from "vue-router";
-import { useUserStore } from "../../stores/user";
+import { useUserStore } from "@/stores/user";
 
-export default (() => {
-    const userStore = useUserStore()
+const onlyAuth: NavigationGuard = (_to, _from, next) => {
+  const userStore = useUserStore();
+  if (!userStore.isAuthenticated) return next("/login");
+  next();
+};
 
-    console.log("only auth middleware", userStore.$state.value)
-
-}) as NavigationGuard;
+export default onlyAuth;
