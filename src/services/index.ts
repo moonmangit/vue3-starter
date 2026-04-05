@@ -20,35 +20,65 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
-// Handle 401: attempt token refresh once, then redirect to login
+// Handle 401: attempt token refresh once, then redirect to login.
+// Parallel 401s are queued so only one refresh call is made.
 let isRefreshing = false;
+let refreshQueue: Array<(token: string) => void> = [];
+let rejectQueue: Array<(err: unknown) => void> = [];
+
+function processQueue(token: string | null, error: unknown = null) {
+  if (token) {
+    refreshQueue.forEach((resolve) => resolve(token));
+  } else {
+    rejectQueue.forEach((reject) => reject(error));
+  }
+  refreshQueue = [];
+  rejectQueue = [];
+}
 
 api.interceptors.response.use(
   (response) => response,
   async (error) => {
     const originalRequest = error.config;
 
-    if (error.response?.status === 401 && !originalRequest._retry && !isRefreshing) {
-      originalRequest._retry = true;
-      isRefreshing = true;
-
-      try {
-        const { data } = await api.post<{ accessToken: string }>("/auth/refresh");
-        const userStore = useUserStore();
-        userStore.setToken(data.accessToken);
-        originalRequest.headers.Authorization = `Bearer ${data.accessToken}`;
-        return api(originalRequest);
-      } catch {
-        const userStore = useUserStore();
-        userStore.logout();
-        router.push("/login");
-        return Promise.reject(error);
-      } finally {
-        isRefreshing = false;
-      }
+    if (error.response?.status !== 401) {
+      return Promise.reject(error);
     }
 
-    return Promise.reject(error);
+    // Queue parallel 401s to retry once the refresh resolves
+    if (isRefreshing) {
+      return new Promise((resolve, reject) => {
+        refreshQueue.push((token) => {
+          originalRequest.headers.Authorization = `Bearer ${token}`;
+          resolve(api(originalRequest));
+        });
+        rejectQueue.push(reject);
+      });
+    }
+
+    if (originalRequest._retry) {
+      return Promise.reject(error);
+    }
+
+    originalRequest._retry = true;
+    isRefreshing = true;
+
+    try {
+      const { data } = await api.post<{ accessToken: string }>("/auth/refresh");
+      const userStore = useUserStore();
+      userStore.setToken(data.accessToken);
+      originalRequest.headers.Authorization = `Bearer ${data.accessToken}`;
+      processQueue(data.accessToken);
+      return api(originalRequest);
+    } catch (refreshError) {
+      processQueue(null, refreshError);
+      const userStore = useUserStore();
+      userStore.logout();
+      router.push("/login");
+      return Promise.reject(refreshError);
+    } finally {
+      isRefreshing = false;
+    }
   },
 );
 
