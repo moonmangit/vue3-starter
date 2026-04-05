@@ -32,10 +32,13 @@ const router = createRouter({
         layout: "auth",
       },
     }),
-    {
+    definePath({
       path: "/:pathMatch(.*)*",
       component: () => import("@/views/NotFound.vue"),
-    },
+      meta: {
+        layout: "default",
+      },
+    }),
   ],
 });
 
@@ -52,12 +55,9 @@ router.beforeEach(async (to, from, next) => {
 
     let redirectArg: unknown = PROCEED;
 
-    const wrapNext: NavigationGuardNext = Object.assign(
-      (...args: unknown[]) => {
-        redirectArg = args.length === 0 ? PROCEED : args[0];
-      },
-      { _vueRouterGuardNext: true },
-    ) as unknown as NavigationGuardNext;
+    const wrapNext = ((...args: unknown[]) => {
+      redirectArg = args.length === 0 ? PROCEED : args[0];
+    }) as unknown as NavigationGuardNext;
 
     await middlewares[index]!(to, from, wrapNext);
 
