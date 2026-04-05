@@ -23,17 +23,13 @@ api.interceptors.request.use((config) => {
 // Handle 401: attempt token refresh once, then redirect to login.
 // Parallel 401s are queued so only one refresh call is made.
 let isRefreshing = false;
-let refreshQueue: Array<(token: string) => void> = [];
-let rejectQueue: Array<(err: unknown) => void> = [];
+let pendingQueue: Array<{ resolve: (token: string) => void; reject: (err: unknown) => void }> = [];
 
-function processQueue(token: string | null, error: unknown = null) {
-  if (token) {
-    refreshQueue.forEach((resolve) => resolve(token));
-  } else {
-    rejectQueue.forEach((reject) => reject(error));
-  }
-  refreshQueue = [];
-  rejectQueue = [];
+function processQueue(token: string | null, error?: unknown) {
+  pendingQueue.forEach(({ resolve, reject }) => {
+    token ? resolve(token) : reject(error);
+  });
+  pendingQueue = [];
 }
 
 api.interceptors.response.use(
@@ -48,11 +44,13 @@ api.interceptors.response.use(
     // Queue parallel 401s to retry once the refresh resolves
     if (isRefreshing) {
       return new Promise((resolve, reject) => {
-        refreshQueue.push((token) => {
-          originalRequest.headers.Authorization = `Bearer ${token}`;
-          resolve(api(originalRequest));
+        pendingQueue.push({
+          resolve: (token) => {
+            originalRequest.headers.Authorization = `Bearer ${token}`;
+            resolve(api(originalRequest));
+          },
+          reject,
         });
-        rejectQueue.push(reject);
       });
     }
 
